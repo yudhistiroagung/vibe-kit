@@ -1,0 +1,24 @@
+{
+  "name": "@vibe-kit/cron",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --env-file=../../.env --hot src/index.ts",
+    "start": "bun run src/index.ts",
+    "job": "bun --env-file=../../.env src/cli.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "bun --env-file=../../.env test"
+  },
+  "dependencies": {
+    "@vibe-kit/db": "workspace:*",
+    "@vibe-kit/shared": "workspace:*",
+    "croner": "^9.0.0",
+    "drizzle-orm": "^0.41.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.15"
+  }
+}

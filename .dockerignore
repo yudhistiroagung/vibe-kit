@@ -1,0 +1,12 @@
+node_modules
+.git
+.turbo
+dist
+.astro
+.env
+.env.local
+.env.*.local
+openspec
+project-init-design.md
+*.log
+.DS_Store

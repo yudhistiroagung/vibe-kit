@@ -1,0 +1,72 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const webAppUrl = import.meta.env.PUBLIC_WEB_APP_URL || "http://localhost:5173";
+
+const stack = [
+  { name: "Bun + Turborepo", detail: "Fast monorepo workspaces and cached task orchestration" },
+  { name: "Hono RPC + Zod", detail: "End-to-end typed API contracts without codegen" },
+  { name: "Dual Better Auth", detail: "Air-gapped web user and admin authentication pools" },
+  { name: "Drizzle + PostgreSQL 17", detail: "Type-safe relational schemas, migrations, and seeding" },
+  { name: "React + TanStack + ui-kit", detail: "Shared Tailwind v4 shadcn/ui components for web & admin" },
+  { name: "Cron + Docker", detail: "croner worker with CLI triggers and turbo prune Dockerfiles" },
+];
+---
+
+<Layout title="vibe-kit — Full-stack Monorepo Template">
+  <main class="mx-auto max-w-5xl px-6 py-20">
+    <header class="flex items-center justify-between border-b border-zinc-800 pb-6">
+      <span class="text-lg font-semibold tracking-tight">vibe-kit</span>
+      <div class="flex items-center gap-3">
+        <a
+          href={`${webAppUrl}/login`}
+          class="rounded-md px-3 py-1.5 text-sm text-zinc-300 transition hover:text-white"
+        >
+          Sign in
+        </a>
+        <a
+          href={`${webAppUrl}/register`}
+          class="rounded-md bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Get started
+        </a>
+      </div>
+    </header>
+
+    <section class="py-24 text-center">
+      <p class="text-xs font-medium uppercase tracking-widest text-zinc-400">
+        Standalone Astro + Tailwind v4
+      </p>
+      <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+        Ship faster with a clean, isolated full-stack template.
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-base text-zinc-400">
+        A Dockerized Bun monorepo pairing a standalone Astro landing page with React SPAs, Hono
+        RPC, Drizzle ORM, dual Better Auth pools, and a scheduled Bun worker.
+      </p>
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <a
+          href={webAppUrl}
+          class="rounded-md bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Open Web App
+        </a>
+        <a
+          href="#stack"
+          class="rounded-md border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-500"
+        >
+          Explore stack
+        </a>
+      </div>
+    </section>
+
+    <section id="stack" class="grid gap-4 border-t border-zinc-800 pt-16 sm:grid-cols-2 lg:grid-cols-3">
+      {stack.map((item) => (
+        <article class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+          <h2 class="font-semibold text-white">{item.name}</h2>
+          <p class="mt-1.5 text-sm text-zinc-400">{item.detail}</p>
+        </article>
+      ))}
+    </section>
+  </main>
+</Layout>

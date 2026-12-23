@@ -1,0 +1,17 @@
+{
+  "name": "@vibe-kit/landing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "typecheck": "tsc --noEmit",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "astro": "^5.5.2",
+    "tailwindcss": "^4.0.14"
+  }
+}

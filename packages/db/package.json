@@ -1,0 +1,29 @@
+{
+  "name": "@vibe-kit/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "db:generate": "bun --env-file=../../.env --bun drizzle-kit generate",
+    "db:push": "bun --env-file=../../.env --bun drizzle-kit push",
+    "db:migrate": "bun --env-file=../../.env --bun drizzle-kit migrate",
+    "db:seed": "bun --env-file=../../.env src/seed.ts"
+  },
+  "dependencies": {
+    "@vibe-kit/shared": "workspace:*",
+    "better-auth": "^1.2.8",
+    "drizzle-orm": "^0.41.0",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.15",
+    "@types/pg": "^8.11.11",
+    "drizzle-kit": "^0.30.6"
+  }
+}
