@@ -13,6 +13,7 @@
       ".turbo",
       ".astro",
       "**/routeTree.gen.ts",
+      "**/routes.gen.ts",
       "**/*.astro",
       "packages/db/drizzle/**"
     ]

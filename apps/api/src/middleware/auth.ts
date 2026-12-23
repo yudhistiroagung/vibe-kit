@@ -1,6 +1,7 @@
 import { createMiddleware } from "hono/factory";
-import { type AdminSession, adminAuth } from "../auth/admin-auth";
-import { type WebSession, webAuth } from "../auth/web-auth";
+import type { AdminSession } from "../auth/admin-auth";
+import type { WebSession } from "../auth/web-auth";
+import type { ServiceVariables } from "./services";
 
 export type WebAuthVariables = {
   webUser: WebSession["user"];
@@ -12,8 +13,10 @@ export type AdminAuthVariables = {
   adminSession: AdminSession["session"];
 };
 
-export const requireWebAuth = createMiddleware<{ Variables: WebAuthVariables }>(async (c, next) => {
-  const session = await webAuth.api.getSession({ headers: c.req.raw.headers });
+export const requireWebAuth = createMiddleware<{
+  Variables: ServiceVariables & WebAuthVariables;
+}>(async (c, next) => {
+  const session = await c.var.sessionService.getWebSession(c.req.raw.headers);
   if (!session) {
     return c.json({ error: "Unauthorized" }, 401);
   }
@@ -22,14 +25,14 @@ export const requireWebAuth = createMiddleware<{ Variables: WebAuthVariables }>(
   await next();
 });
 
-export const requireAdminAuth = createMiddleware<{ Variables: AdminAuthVariables }>(
-  async (c, next) => {
-    const session = await adminAuth.api.getSession({ headers: c.req.raw.headers });
-    if (!session) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
-    c.set("adminUser", session.user);
-    c.set("adminSession", session.session);
-    await next();
-  },
-);
+export const requireAdminAuth = createMiddleware<{
+  Variables: ServiceVariables & AdminAuthVariables;
+}>(async (c, next) => {
+  const session = await c.var.sessionService.getAdminSession(c.req.raw.headers);
+  if (!session) {
+    return c.json({ error: "Unauthorized" }, 401);
+  }
+  c.set("adminUser", session.user);
+  c.set("adminSession", session.session);
+  await next();
+});
