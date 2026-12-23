@@ -6,7 +6,11 @@ import { defineConfig } from "vite";
 export default defineConfig({
   envDir: "../..",
   plugins: [
-    TanStackRouterVite({ target: "react", autoCodeSplitting: true }),
+    TanStackRouterVite({
+      target: "react",
+      autoCodeSplitting: true,
+      routeFileIgnorePattern: "\\.(test|spec)\\.",
+    }),
     react(),
     tailwindcss(),
   ],

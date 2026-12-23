@@ -22,10 +22,18 @@ export function Alert({ className, variant, ...props }: AlertProps) {
   return <div role="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
 }
 
-export function FieldError({ message, className }: { message?: string; className?: string }) {
+export function FieldError({
+  id,
+  message,
+  className,
+}: {
+  id?: string;
+  message?: string;
+  className?: string;
+}) {
   if (!message) return null;
   return (
-    <p role="alert" className={cn("text-xs text-destructive mt-1", className)}>
+    <p id={id} role="alert" className={cn("text-xs text-destructive mt-1", className)}>
       {message}
     </p>
   );
