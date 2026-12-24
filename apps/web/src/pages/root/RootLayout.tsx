@@ -1,7 +1,7 @@
-import { Link, Outlet } from "@tanstack/react-router";
-import { Button } from "@vibe-kit/ui-kit";
-import { LogOut, NotebookPen } from "lucide-react";
-import { useRootLayout } from "./RootLayout.hook";
+import { Link, Outlet } from '@tanstack/react-router';
+import { Button } from '@vibe-kit/ui-kit';
+import { LogOut, NotebookPen } from 'lucide-react';
+import { useRootLayout } from './RootLayout.hook';
 
 export function RootLayout() {
   const { session, isSigningOut, handleSignOut } = useRootLayout();

@@ -1,10 +1,10 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { webAuthClient } from "../../lib/auth-client";
-import { createQueryWrapper } from "../../test/test-utils";
-import { useEmailSignIn } from "./useEmailSignIn";
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { webAuthClient } from '../../lib/auth-client';
+import { createQueryWrapper } from '../../test/test-utils';
+import { useEmailSignIn } from './useEmailSignIn';
 
-vi.mock("../../lib/auth-client", () => ({
+vi.mock('../../lib/auth-client', () => ({
   webAuthClient: {
     signIn: {
       email: vi.fn(),
@@ -12,15 +12,15 @@ vi.mock("../../lib/auth-client", () => ({
   },
 }));
 
-describe("useEmailSignIn", () => {
+describe('useEmailSignIn', () => {
   const signInEmailMock = vi.mocked(webAuthClient.signIn.email);
 
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("returns response data when sign in succeeds", async () => {
-    const payload = { user: { id: "user-1", email: "jane@example.com" } };
+  it('returns response data when sign in succeeds', async () => {
+    const payload = { user: { id: 'user-1', email: 'jane@example.com' } };
     signInEmailMock.mockResolvedValue({ data: payload, error: null } as never);
 
     const { result } = renderHook(() => useEmailSignIn(), {
@@ -29,8 +29,8 @@ describe("useEmailSignIn", () => {
 
     act(() => {
       result.current.mutate({
-        email: "jane@example.com",
-        password: "password123",
+        email: 'jane@example.com',
+        password: 'password123',
       });
     });
 
@@ -39,17 +39,17 @@ describe("useEmailSignIn", () => {
     });
 
     expect(signInEmailMock).toHaveBeenCalledWith({
-      email: "jane@example.com",
-      password: "password123",
+      email: 'jane@example.com',
+      password: 'password123',
     });
     expect(result.current.data).toEqual(payload);
     expect(result.current.error).toBeNull();
   });
 
-  it("throws and exposes error when auth client returns an error", async () => {
+  it('throws and exposes error when auth client returns an error', async () => {
     signInEmailMock.mockResolvedValue({
       data: null,
-      error: { message: "Invalid email or password" },
+      error: { message: 'Invalid email or password' },
     } as never);
 
     const { result } = renderHook(() => useEmailSignIn(), {
@@ -58,8 +58,8 @@ describe("useEmailSignIn", () => {
 
     act(() => {
       result.current.mutate({
-        email: "jane@example.com",
-        password: "wrong-password",
+        email: 'jane@example.com',
+        password: 'wrong-password',
       });
     });
 
@@ -68,6 +68,6 @@ describe("useEmailSignIn", () => {
     });
 
     expect(result.current.error).toBeInstanceOf(Error);
-    expect(result.current.error?.message).toBe("Invalid email or password");
+    expect(result.current.error?.message).toBe('Invalid email or password');
   });
 });

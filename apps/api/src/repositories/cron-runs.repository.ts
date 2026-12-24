@@ -1,6 +1,6 @@
-import { type Database, cronRuns } from "@vibe-kit/db";
-import { count, desc } from "drizzle-orm";
-import type { PageRequest } from "../lib/pagination";
+import { type Database, cronRuns } from '@vibe-kit/db';
+import { count, desc } from 'drizzle-orm';
+import type { PageRequest } from '../lib/pagination';
 
 export type CronRun = typeof cronRuns.$inferSelect;
 

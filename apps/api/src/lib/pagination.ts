@@ -1,4 +1,4 @@
-import type { PaginationQuery } from "@vibe-kit/shared";
+import type { PaginationQuery } from '@vibe-kit/shared';
 
 export type PageRequest = {
   limit: number;

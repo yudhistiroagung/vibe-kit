@@ -1,5 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
-import { useSession, useSignOut } from "../../hooks/auth";
+import { useNavigate } from '@tanstack/react-router';
+import { useSession, useSignOut } from '../../hooks/auth';
 
 export function useRootLayout() {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ export function useRootLayout() {
   function handleSignOut() {
     signOutMutation.mutate(undefined, {
       onSuccess: () => {
-        void navigate({ to: "/login" });
+        void navigate({ to: '/login' });
       },
     });
   }

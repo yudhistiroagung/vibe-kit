@@ -1,14 +1,14 @@
-import { adminAccounts, adminSessions, adminUsers, adminVerifications, getDb } from "@vibe-kit/db";
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { env } from "../env";
+import { adminAccounts, adminSessions, adminUsers, adminVerifications, getDb } from '@vibe-kit/db';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { env } from '../env';
 
 export const adminAuth = betterAuth({
   baseURL: env.API_URL,
-  basePath: "/api/admin/auth",
+  basePath: '/api/admin/auth',
   secret: env.ADMIN_AUTH_SECRET,
   database: drizzleAdapter(getDb(), {
-    provider: "pg",
+    provider: 'pg',
     schema: {
       user: adminUsers,
       session: adminSessions,
@@ -23,7 +23,7 @@ export const adminAuth = betterAuth({
   },
   trustedOrigins: env.corsOrigins,
   advanced: {
-    cookiePrefix: "admin",
+    cookiePrefix: 'admin',
     ...(env.cookieDomain
       ? {
           crossSubDomainCookies: {

@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useQuery } from '@tanstack/react-query';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import {
   Alert,
   Badge,
@@ -14,52 +14,52 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@vibe-kit/ui-kit";
-import { apiClient } from "../lib/api-client";
-import { adminAuthClient } from "../lib/auth-client";
+} from '@vibe-kit/ui-kit';
+import { apiClient } from '../lib/api-client';
+import { adminAuthClient } from '../lib/auth-client';
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   beforeLoad: async () => {
     const { data } = await adminAuthClient.getSession();
     if (!data?.session) {
-      throw redirect({ to: "/login" });
+      throw redirect({ to: '/login' });
     }
   },
   component: AdminDashboardPage,
 });
 
 function statusBadgeVariant(status: string) {
-  if (status === "success") return "success";
-  if (status === "failed") return "destructive";
-  return "warning";
+  if (status === 'success') return 'success';
+  if (status === 'failed') return 'destructive';
+  return 'warning';
 }
 
 function AdminDashboardPage() {
   const statsQuery = useQuery({
-    queryKey: ["admin", "stats"],
+    queryKey: ['admin', 'stats'],
     queryFn: async () => {
       const res = await apiClient.api.admin.stats.$get();
-      if (!res.ok) throw new Error("Failed to load stats");
+      if (!res.ok) throw new Error('Failed to load stats');
       return res.json();
     },
   });
 
   const usersQuery = useQuery({
-    queryKey: ["admin", "users"],
+    queryKey: ['admin', 'users'],
     queryFn: async () => {
-      const res = await apiClient.api.admin.users.$get({ query: { page: "1", limit: "20" } });
-      if (!res.ok) throw new Error("Failed to load users");
+      const res = await apiClient.api.admin.users.$get({ query: { page: '1', limit: '20' } });
+      if (!res.ok) throw new Error('Failed to load users');
       return res.json();
     },
   });
 
   const cronRunsQuery = useQuery({
-    queryKey: ["admin", "cron-runs"],
+    queryKey: ['admin', 'cron-runs'],
     queryFn: async () => {
-      const res = await apiClient.api.admin["cron-runs"].$get({
-        query: { page: "1", limit: "20" },
+      const res = await apiClient.api.admin['cron-runs'].$get({
+        query: { page: '1', limit: '20' },
       });
-      if (!res.ok) throw new Error("Failed to load cron runs");
+      if (!res.ok) throw new Error('Failed to load cron runs');
       return res.json();
     },
   });
@@ -85,13 +85,13 @@ function AdminDashboardPage() {
         <Card>
           <CardHeader>
             <CardDescription>Web users</CardDescription>
-            <CardTitle className="text-3xl">{statsQuery.data?.totalWebUsers ?? "—"}</CardTitle>
+            <CardTitle className="text-3xl">{statsQuery.data?.totalWebUsers ?? '—'}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader>
             <CardDescription>Notes created</CardDescription>
-            <CardTitle className="text-3xl">{statsQuery.data?.totalNotes ?? "—"}</CardTitle>
+            <CardTitle className="text-3xl">{statsQuery.data?.totalNotes ?? '—'}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
@@ -139,8 +139,8 @@ function AdminDashboardPage() {
                     <TableCell className="font-medium">{user.name}</TableCell>
                     <TableCell>{user.email}</TableCell>
                     <TableCell>
-                      <Badge variant={user.emailVerified ? "success" : "outline"}>
-                        {user.emailVerified ? "Yes" : "No"}
+                      <Badge variant={user.emailVerified ? 'success' : 'outline'}>
+                        {user.emailVerified ? 'Yes' : 'No'}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground">
@@ -151,7 +151,7 @@ function AdminDashboardPage() {
               ) : (
                 <TableRow>
                   <TableCell colSpan={4} className="text-center text-muted-foreground">
-                    {usersQuery.isLoading ? "Loading users..." : "No web users registered yet."}
+                    {usersQuery.isLoading ? 'Loading users...' : 'No web users registered yet.'}
                   </TableCell>
                 </TableRow>
               )}
@@ -187,7 +187,7 @@ function AdminDashboardPage() {
                       {new Date(run.startedAt).toLocaleString()}
                     </TableCell>
                     <TableCell className="text-muted-foreground font-mono text-xs">
-                      {run.errorMessage ?? (run.details ? JSON.stringify(run.details) : "—")}
+                      {run.errorMessage ?? (run.details ? JSON.stringify(run.details) : '—')}
                     </TableCell>
                   </TableRow>
                 ))
@@ -195,8 +195,8 @@ function AdminDashboardPage() {
                 <TableRow>
                   <TableCell colSpan={4} className="text-center text-muted-foreground">
                     {cronRunsQuery.isLoading
-                      ? "Loading cron runs..."
-                      : "No cron runs recorded yet."}
+                      ? 'Loading cron runs...'
+                      : 'No cron runs recorded yet.'}
                   </TableCell>
                 </TableRow>
               )}

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router';
 import {
   Alert,
   Button,
@@ -9,8 +9,8 @@ import {
   CardHeader,
   CardTitle,
   FormInput,
-} from "@vibe-kit/ui-kit";
-import { useLogin } from "./Login.hook";
+} from '@vibe-kit/ui-kit';
+import { useLogin } from './Login.hook';
 
 export function Login() {
   const { control, isSubmitting, serverError, handleSubmit } = useLogin();
@@ -43,10 +43,10 @@ export function Login() {
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {isSubmitting ? "Signing in..." : "Sign in"}
+              {isSubmitting ? 'Signing in...' : 'Sign in'}
             </Button>
             <p className="text-sm text-muted-foreground">
-              Need an account?{" "}
+              Need an account?{' '}
               <Link to="/register" className="text-foreground underline underline-offset-4">
                 Create one
               </Link>

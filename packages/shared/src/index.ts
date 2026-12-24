@@ -3,7 +3,7 @@ export {
   loginSchema,
   type RegisterInput,
   registerSchema,
-} from "./schemas/auth";
+} from './schemas/auth';
 export {
   type CreateNoteInput,
   createNoteSchema,
@@ -13,6 +13,6 @@ export {
   noteSchema,
   type UpdateNoteInput,
   updateNoteSchema,
-} from "./schemas/notes";
-export { type PaginationQuery, paginationQuerySchema } from "./schemas/pagination";
-export { parseEnv, parseOrigins } from "./env";
+} from './schemas/notes';
+export { type PaginationQuery, paginationQuerySchema } from './schemas/pagination';
+export { parseEnv, parseOrigins } from './env';

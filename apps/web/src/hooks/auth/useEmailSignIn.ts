@@ -1,6 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
-import type { LoginInput } from "@vibe-kit/shared";
-import { webAuthClient } from "../../lib/auth-client";
+import { useMutation } from '@tanstack/react-query';
+import type { LoginInput } from '@vibe-kit/shared';
+import { webAuthClient } from '../../lib/auth-client';
 
 export function useEmailSignIn() {
   return useMutation({
@@ -10,7 +10,7 @@ export function useEmailSignIn() {
         password: input.password,
       });
       if (error) {
-        throw new Error(error.message ?? "Unable to sign in. Check your credentials.");
+        throw new Error(error.message ?? 'Unable to sign in. Check your credentials.');
       }
       return data;
     },

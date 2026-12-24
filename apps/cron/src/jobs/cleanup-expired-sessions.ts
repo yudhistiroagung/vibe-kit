@@ -1,12 +1,12 @@
-import { adminSessions, getDb, sessions } from "@vibe-kit/db";
-import { lt } from "drizzle-orm";
-import { env } from "../env";
-import type { CronJob } from "../runner";
+import { adminSessions, getDb, sessions } from '@vibe-kit/db';
+import { lt } from 'drizzle-orm';
+import { env } from '../env';
+import type { CronJob } from '../runner';
 
 export const cleanupExpiredSessionsJob: CronJob = {
-  name: "cleanup-expired-sessions",
+  name: 'cleanup-expired-sessions',
   schedule: env.CRON_CLEANUP_SCHEDULE,
-  description: "Deletes expired rows from web sessions and admin_sessions",
+  description: 'Deletes expired rows from web sessions and admin_sessions',
   run: async () => {
     const db = getDb();
     const now = new Date();

@@ -8,9 +8,9 @@ import {
   CardTitle,
   FormInput,
   FormTextarea,
-} from "@vibe-kit/ui-kit";
-import { Pencil, Trash2 } from "lucide-react";
-import { useNotes } from "./Notes.hook";
+} from '@vibe-kit/ui-kit';
+import { Pencil, Trash2 } from 'lucide-react';
+import { useNotes } from './Notes.hook';
 
 export function Notes() {
   const {
@@ -39,9 +39,9 @@ export function Notes() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{editingNote ? "Edit note" : "New note"}</CardTitle>
+          <CardTitle>{editingNote ? 'Edit note' : 'New note'}</CardTitle>
           <CardDescription>
-            {editingNote ? "Update your selected note below." : "Add a note to your account."}
+            {editingNote ? 'Update your selected note below.' : 'Add a note to your account.'}
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit} noValidate>
@@ -56,7 +56,7 @@ export function Notes() {
             />
             <div className="flex items-center gap-2">
               <Button type="submit" disabled={isSaving}>
-                {isSaving ? "Saving..." : editingNote ? "Save changes" : "Create note"}
+                {isSaving ? 'Saving...' : editingNote ? 'Save changes' : 'Create note'}
               </Button>
               {editingNote ? (
                 <Button type="button" variant="outline" onClick={cancelEdit}>

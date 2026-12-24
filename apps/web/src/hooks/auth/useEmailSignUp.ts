@@ -1,6 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
-import type { RegisterInput } from "@vibe-kit/shared";
-import { webAuthClient } from "../../lib/auth-client";
+import { useMutation } from '@tanstack/react-query';
+import type { RegisterInput } from '@vibe-kit/shared';
+import { webAuthClient } from '../../lib/auth-client';
 
 export function useEmailSignUp() {
   return useMutation({
@@ -11,7 +11,7 @@ export function useEmailSignUp() {
         password: input.password,
       });
       if (error) {
-        throw new Error(error.message ?? "Unable to create account.");
+        throw new Error(error.message ?? 'Unable to create account.');
       }
       return data;
     },

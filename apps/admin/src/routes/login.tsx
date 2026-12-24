@@ -1,6 +1,6 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { type LoginInput, loginSchema } from "@vibe-kit/shared";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { type LoginInput, loginSchema } from '@vibe-kit/shared';
 import {
   Alert,
   Button,
@@ -13,12 +13,12 @@ import {
   FieldError,
   Input,
   Label,
-} from "@vibe-kit/ui-kit";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { adminAuthClient } from "../lib/auth-client";
+} from '@vibe-kit/ui-kit';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { adminAuthClient } from '../lib/auth-client';
 
-export const Route = createFileRoute("/login")({
+export const Route = createFileRoute('/login')({
   component: AdminLoginPage,
 });
 
@@ -28,7 +28,7 @@ function AdminLoginPage() {
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: { email: '', password: '' },
   });
 
   async function onSubmit(values: LoginInput) {
@@ -38,10 +38,10 @@ function AdminLoginPage() {
       password: values.password,
     });
     if (error) {
-      setServerError(error.message ?? "Invalid admin credentials.");
+      setServerError(error.message ?? 'Invalid admin credentials.');
       return;
     }
-    await navigate({ to: "/" });
+    await navigate({ to: '/' });
   }
 
   return (
@@ -63,7 +63,7 @@ function AdminLoginPage() {
                 type="email"
                 autoComplete="email"
                 placeholder="admin@example.com"
-                {...form.register("email")}
+                {...form.register('email')}
               />
               <FieldError message={form.formState.errors.email?.message} />
             </div>
@@ -73,14 +73,14 @@ function AdminLoginPage() {
                 id="password"
                 type="password"
                 autoComplete="current-password"
-                {...form.register("password")}
+                {...form.register('password')}
               />
               <FieldError message={form.formState.errors.password?.message} />
             </div>
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting ? "Signing in..." : "Sign in"}
+              {form.formState.isSubmitting ? 'Signing in...' : 'Sign in'}
             </Button>
           </CardFooter>
         </form>

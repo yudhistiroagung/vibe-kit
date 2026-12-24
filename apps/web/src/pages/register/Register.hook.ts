@@ -1,8 +1,8 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@tanstack/react-router";
-import { type RegisterInput, registerSchema } from "@vibe-kit/shared";
-import { useForm } from "react-hook-form";
-import { useEmailSignUp } from "../../hooks/auth";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useNavigate } from '@tanstack/react-router';
+import { type RegisterInput, registerSchema } from '@vibe-kit/shared';
+import { useForm } from 'react-hook-form';
+import { useEmailSignUp } from '../../hooks/auth';
 
 export function useRegister() {
   const navigate = useNavigate();
@@ -10,13 +10,13 @@ export function useRegister() {
 
   const form = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", email: "", password: "" },
+    defaultValues: { name: '', email: '', password: '' },
   });
 
   function onSubmit(values: RegisterInput) {
     signUpMutation.mutate(values, {
       onSuccess: () => {
-        void navigate({ to: "/notes" });
+        void navigate({ to: '/notes' });
       },
     });
   }

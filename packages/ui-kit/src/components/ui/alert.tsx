@@ -1,16 +1,16 @@
-import { type VariantProps, cva } from "class-variance-authority";
-import type * as React from "react";
-import { cn } from "../../lib/utils";
+import { type VariantProps, cva } from 'class-variance-authority';
+import type * as React from 'react';
+import { cn } from '../../lib/utils';
 
-const alertVariants = cva("relative w-full rounded-lg border px-4 py-3 text-sm", {
+const alertVariants = cva('relative w-full rounded-lg border px-4 py-3 text-sm', {
   variants: {
     variant: {
-      default: "bg-background text-foreground border-border",
-      destructive: "border-destructive/40 bg-destructive/5 text-destructive",
+      default: 'bg-background text-foreground border-border',
+      destructive: 'border-destructive/40 bg-destructive/5 text-destructive',
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: 'default',
   },
 });
 
@@ -33,7 +33,7 @@ export function FieldError({
 }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className={cn("text-xs text-destructive mt-1", className)}>
+    <p id={id} role="alert" className={cn('text-xs text-destructive mt-1', className)}>
       {message}
     </p>
   );

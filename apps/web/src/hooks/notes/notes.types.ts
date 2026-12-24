@@ -1,4 +1,4 @@
-import type { CreateNoteInput } from "@vibe-kit/shared";
+import type { CreateNoteInput } from '@vibe-kit/shared';
 
 export interface NoteItem {
   id: string;

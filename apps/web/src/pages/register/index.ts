@@ -1,2 +1,2 @@
-export { Register } from "./Register";
-export { useRegister } from "./Register.hook";
+export { Register } from './Register';
+export { useRegister } from './Register.hook';

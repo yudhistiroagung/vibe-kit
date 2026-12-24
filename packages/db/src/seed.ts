@@ -1,16 +1,16 @@
-import { randomUUID } from "node:crypto";
-import { parseEnv } from "@vibe-kit/shared";
-import { hashPassword } from "better-auth/crypto";
-import { eq } from "drizzle-orm";
-import { z } from "zod";
-import { createDb } from "./client";
-import { adminAccounts, adminUsers } from "./schema/admin-auth";
+import { randomUUID } from 'node:crypto';
+import { parseEnv } from '@vibe-kit/shared';
+import { hashPassword } from 'better-auth/crypto';
+import { eq } from 'drizzle-orm';
+import { z } from 'zod';
+import { createDb } from './client';
+import { adminAccounts, adminUsers } from './schema/admin-auth';
 
 const seedEnvSchema = z.object({
   DATABASE_URL: z.string().url(),
   SEED_ADMIN_EMAIL: z.string().trim().email(),
   SEED_ADMIN_PASSWORD: z.string().min(8),
-  SEED_ADMIN_NAME: z.string().trim().min(1).default("Super Admin"),
+  SEED_ADMIN_NAME: z.string().trim().min(1).default('Super Admin'),
 });
 
 async function seed() {
@@ -44,7 +44,7 @@ async function seed() {
       await tx.insert(adminAccounts).values({
         id: randomUUID(),
         accountId: adminId,
-        providerId: "credential",
+        providerId: 'credential',
         userId: adminId,
         password: passwordHash,
       });
@@ -57,6 +57,6 @@ async function seed() {
 }
 
 seed().catch((error) => {
-  console.error("Failed to seed database:", error);
+  console.error('Failed to seed database:', error);
   process.exit(1);
 });

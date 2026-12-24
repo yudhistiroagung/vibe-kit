@@ -1,21 +1,21 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { type CreateNoteInput, createNoteSchema } from "@vibe-kit/shared";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { type CreateNoteInput, createNoteSchema } from '@vibe-kit/shared';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import {
   type NoteItem,
   useCreateNote,
   useDeleteNote,
   useGetNotes,
   useUpdateNote,
-} from "../../hooks/notes";
+} from '../../hooks/notes';
 
 export function useNotes() {
   const [editingNote, setEditingNote] = useState<NoteItem | null>(null);
 
   const form = useForm<CreateNoteInput>({
     resolver: zodResolver(createNoteSchema),
-    defaultValues: { title: "", content: "" },
+    defaultValues: { title: '', content: '' },
   });
 
   const notesQuery = useGetNotes();
@@ -38,7 +38,7 @@ export function useNotes() {
   function cancelEdit() {
     clearActionErrors();
     setEditingNote(null);
-    form.reset({ title: "", content: "" });
+    form.reset({ title: '', content: '' });
   }
 
   function deleteNote(id: string) {
@@ -54,14 +54,14 @@ export function useNotes() {
         {
           onSuccess: () => {
             setEditingNote(null);
-            form.reset({ title: "", content: "" });
+            form.reset({ title: '', content: '' });
           },
         },
       );
     } else {
       createMutation.mutate(values, {
         onSuccess: () => {
-          form.reset({ title: "", content: "" });
+          form.reset({ title: '', content: '' });
         },
       });
     }

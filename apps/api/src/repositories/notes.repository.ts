@@ -1,9 +1,9 @@
-import { type Database, notes } from "@vibe-kit/db";
-import { and, count, desc, eq } from "drizzle-orm";
+import { type Database, notes } from '@vibe-kit/db';
+import { and, count, desc, eq } from 'drizzle-orm';
 
 export type Note = typeof notes.$inferSelect;
-export type NewNote = Pick<typeof notes.$inferInsert, "userId" | "title" | "content">;
-export type NotePatch = Partial<Pick<Note, "title" | "content" | "updatedAt">>;
+export type NewNote = Pick<typeof notes.$inferInsert, 'userId' | 'title' | 'content'>;
+export type NotePatch = Partial<Pick<Note, 'title' | 'content' | 'updatedAt'>>;
 
 export interface INotesRepository {
   findAllByUser(userId: string): Promise<Note[]>;
@@ -29,7 +29,7 @@ export class NotesRepository implements INotesRepository {
   async create(data: NewNote): Promise<Note> {
     const [created] = await this.db.insert(notes).values(data).returning();
     if (!created) {
-      throw new Error("Failed to create note");
+      throw new Error('Failed to create note');
     }
     return created;
   }

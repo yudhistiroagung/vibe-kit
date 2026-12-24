@@ -1,8 +1,8 @@
-import type { PaginationQuery } from "@vibe-kit/shared";
-import { type Paginated, toPageRequest, toPaginated } from "../lib/pagination";
-import type { CronRun, ICronRunsRepository } from "../repositories/cron-runs.repository";
-import type { INotesRepository } from "../repositories/notes.repository";
-import type { IUsersRepository, UserSummary } from "../repositories/users.repository";
+import type { PaginationQuery } from '@vibe-kit/shared';
+import { type Paginated, toPageRequest, toPaginated } from '../lib/pagination';
+import type { CronRun, ICronRunsRepository } from '../repositories/cron-runs.repository';
+import type { INotesRepository } from '../repositories/notes.repository';
+import type { IUsersRepository, UserSummary } from '../repositories/users.repository';
 
 export type AdminStats = {
   totalWebUsers: number;

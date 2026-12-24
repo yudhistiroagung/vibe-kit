@@ -1,5 +1,5 @@
-import type { Database } from "@vibe-kit/db";
-import { sql } from "drizzle-orm";
+import type { Database } from '@vibe-kit/db';
+import { sql } from 'drizzle-orm';
 
 export interface IHealthRepository {
   ping(): Promise<void>;

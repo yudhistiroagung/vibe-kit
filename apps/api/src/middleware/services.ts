@@ -1,5 +1,5 @@
-import { createMiddleware } from "hono/factory";
-import type { Services } from "../container";
+import { createMiddleware } from 'hono/factory';
+import type { Services } from '../container';
 
 export type ServiceVariables = Services;
 

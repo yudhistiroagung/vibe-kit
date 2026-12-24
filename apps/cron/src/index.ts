@@ -1,7 +1,7 @@
-import { closeDb } from "@vibe-kit/db";
-import { Cron } from "croner";
-import { jobs } from "./jobs/index";
-import { executeJob } from "./runner";
+import { closeDb } from '@vibe-kit/db';
+import { Cron } from 'croner';
+import { jobs } from './jobs/index';
+import { executeJob } from './runner';
 
 const scheduledTasks: Cron[] = [];
 
@@ -29,5 +29,5 @@ async function shutdown(signal: string) {
   process.exit(0);
 }
 
-process.on("SIGINT", () => void shutdown("SIGINT"));
-process.on("SIGTERM", () => void shutdown("SIGTERM"));
+process.on('SIGINT', () => void shutdown('SIGINT'));
+process.on('SIGTERM', () => void shutdown('SIGTERM'));

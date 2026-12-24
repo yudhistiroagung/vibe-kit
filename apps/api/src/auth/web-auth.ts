@@ -1,14 +1,14 @@
-import { accounts, getDb, sessions, users, verifications } from "@vibe-kit/db";
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { env } from "../env";
+import { accounts, getDb, sessions, users, verifications } from '@vibe-kit/db';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { env } from '../env';
 
 export const webAuth = betterAuth({
   baseURL: env.API_URL,
-  basePath: "/api/auth",
+  basePath: '/api/auth',
   secret: env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(getDb(), {
-    provider: "pg",
+    provider: 'pg',
     schema: {
       user: users,
       session: sessions,
@@ -22,7 +22,7 @@ export const webAuth = betterAuth({
   },
   trustedOrigins: env.corsOrigins,
   advanced: {
-    cookiePrefix: "web",
+    cookiePrefix: 'web',
     ...(env.cookieDomain
       ? {
           crossSubDomainCookies: {

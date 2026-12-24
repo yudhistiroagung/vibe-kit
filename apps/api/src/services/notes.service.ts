@@ -1,5 +1,5 @@
-import type { CreateNoteInput, UpdateNoteInput } from "@vibe-kit/shared";
-import type { INotesRepository, Note, NotePatch } from "../repositories/notes.repository";
+import type { CreateNoteInput, UpdateNoteInput } from '@vibe-kit/shared';
+import type { INotesRepository, Note, NotePatch } from '../repositories/notes.repository';
 
 export interface INotesService {
   listForUser(userId: string): Promise<Note[]>;

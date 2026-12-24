@@ -1,5 +1,5 @@
-import { useId } from "react";
-import type * as React from "react";
+import { useId } from 'react';
+import type * as React from 'react';
 import {
   type Control,
   type ControllerFieldState,
@@ -7,12 +7,12 @@ import {
   type FieldPath,
   type FieldValues,
   useController,
-} from "react-hook-form";
-import { cn } from "../../lib/utils";
-import { FieldError } from "./alert";
-import { Input } from "./input";
-import { Label } from "./label";
-import { Textarea } from "./textarea";
+} from 'react-hook-form';
+import { cn } from '../../lib/utils';
+import { FieldError } from './alert';
+import { Input } from './input';
+import { Label } from './label';
+import { Textarea } from './textarea';
 
 export interface FormFieldProps {
   id?: string;
@@ -40,7 +40,7 @@ export function FormField({
   children,
 }: FormFieldProps) {
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn('space-y-1.5', className)}>
       {label ? (
         <Label htmlFor={id} className={labelClassName}>
           {label}
@@ -63,7 +63,7 @@ export function FormField({
 }
 
 function buildDescribedBy(ids: Array<string | undefined>): string | undefined {
-  const value = ids.filter(Boolean).join(" ");
+  const value = ids.filter(Boolean).join(' ');
   return value || undefined;
 }
 
@@ -137,7 +137,7 @@ export function ControlledField<
 export interface FormInputProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> extends Omit<React.ComponentProps<typeof Input>, "name" | "defaultValue" | "value"> {
+> extends Omit<React.ComponentProps<typeof Input>, 'name' | 'defaultValue' | 'value'> {
   control: Control<TFieldValues>;
   name: TName;
   label?: React.ReactNode;
@@ -161,7 +161,7 @@ export function FormInput<
   labelClassName,
   onChange,
   onBlur,
-  "aria-describedby": ariaDescribedByProp,
+  'aria-describedby': ariaDescribedByProp,
   ...inputProps
 }: FormInputProps<TFieldValues, TName>) {
   return (
@@ -180,7 +180,7 @@ export function FormInput<
           id={fieldId}
           name={field.name}
           ref={field.ref}
-          value={field.value ?? ""}
+          value={field.value ?? ''}
           required={required}
           disabled={disabled || field.disabled}
           aria-invalid={isInvalid || undefined}
@@ -202,7 +202,7 @@ export function FormInput<
 export interface FormTextareaProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> extends Omit<React.ComponentProps<typeof Textarea>, "name" | "defaultValue" | "value"> {
+> extends Omit<React.ComponentProps<typeof Textarea>, 'name' | 'defaultValue' | 'value'> {
   control: Control<TFieldValues>;
   name: TName;
   label?: React.ReactNode;
@@ -226,7 +226,7 @@ export function FormTextarea<
   labelClassName,
   onChange,
   onBlur,
-  "aria-describedby": ariaDescribedByProp,
+  'aria-describedby': ariaDescribedByProp,
   ...textareaProps
 }: FormTextareaProps<TFieldValues, TName>) {
   return (
@@ -245,7 +245,7 @@ export function FormTextarea<
           id={fieldId}
           name={field.name}
           ref={field.ref}
-          value={field.value ?? ""}
+          value={field.value ?? ''}
           required={required}
           disabled={disabled || field.disabled}
           aria-invalid={isInvalid || undefined}

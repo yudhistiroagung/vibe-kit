@@ -1,10 +1,10 @@
-import { type Database, users } from "@vibe-kit/db";
-import { count, desc } from "drizzle-orm";
-import type { PageRequest } from "../lib/pagination";
+import { type Database, users } from '@vibe-kit/db';
+import { count, desc } from 'drizzle-orm';
+import type { PageRequest } from '../lib/pagination';
 
 export type UserSummary = Pick<
   typeof users.$inferSelect,
-  "id" | "name" | "email" | "emailVerified" | "createdAt"
+  'id' | 'name' | 'email' | 'emailVerified' | 'createdAt'
 >;
 
 export interface IUsersRepository {

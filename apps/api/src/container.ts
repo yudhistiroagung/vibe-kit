@@ -1,14 +1,14 @@
-import { type Database, getDb } from "@vibe-kit/db";
-import { adminAuth } from "./auth/admin-auth";
-import { webAuth } from "./auth/web-auth";
-import { CronRunsRepository } from "./repositories/cron-runs.repository";
-import { HealthRepository } from "./repositories/health.repository";
-import { NotesRepository } from "./repositories/notes.repository";
-import { UsersRepository } from "./repositories/users.repository";
-import { AdminService, type IAdminService } from "./services/admin.service";
-import { HealthService, type IHealthService } from "./services/health.service";
-import { type INotesService, NotesService } from "./services/notes.service";
-import { type ISessionService, SessionService } from "./services/session.service";
+import { type Database, getDb } from '@vibe-kit/db';
+import { adminAuth } from './auth/admin-auth';
+import { webAuth } from './auth/web-auth';
+import { CronRunsRepository } from './repositories/cron-runs.repository';
+import { HealthRepository } from './repositories/health.repository';
+import { NotesRepository } from './repositories/notes.repository';
+import { UsersRepository } from './repositories/users.repository';
+import { AdminService, type IAdminService } from './services/admin.service';
+import { HealthService, type IHealthService } from './services/health.service';
+import { type INotesService, NotesService } from './services/notes.service';
+import { type ISessionService, SessionService } from './services/session.service';
 
 /**
  * Everything injected into the request context via `c.set` / `c.var`.

@@ -1,3 +1,3 @@
 export const notesQueryKeys = {
-  all: ["notes"] as const,
+  all: ['notes'] as const,
 };

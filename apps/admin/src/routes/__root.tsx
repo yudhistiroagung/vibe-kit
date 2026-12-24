@@ -1,8 +1,8 @@
-import type { QueryClient } from "@tanstack/react-query";
-import { Link, Outlet, createRootRouteWithContext, useNavigate } from "@tanstack/react-router";
-import { Badge, Button } from "@vibe-kit/ui-kit";
-import { LogOut, ShieldCheck } from "lucide-react";
-import { adminAuthClient } from "../lib/auth-client";
+import type { QueryClient } from '@tanstack/react-query';
+import { Link, Outlet, createRootRouteWithContext, useNavigate } from '@tanstack/react-router';
+import { Badge, Button } from '@vibe-kit/ui-kit';
+import { LogOut, ShieldCheck } from 'lucide-react';
+import { adminAuthClient } from '../lib/auth-client';
 
 export interface RouterContext {
   queryClient: QueryClient;
@@ -18,7 +18,7 @@ function AdminRootLayout() {
 
   async function handleSignOut() {
     await adminAuthClient.signOut();
-    await navigate({ to: "/login" });
+    await navigate({ to: '/login' });
   }
 
   return (

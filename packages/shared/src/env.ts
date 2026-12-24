@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import type { z } from 'zod';
 
 /**
  * Parses and validates an environment object with a Zod schema,
@@ -11,8 +11,8 @@ export function parseEnv<T extends z.ZodTypeAny>(
   const result = schema.safeParse(source);
   if (!result.success) {
     const details = result.error.issues
-      .map((issue) => `${issue.path.join(".") || "env"}: ${issue.message}`)
-      .join("; ");
+      .map((issue) => `${issue.path.join('.') || 'env'}: ${issue.message}`)
+      .join('; ');
     throw new Error(`Invalid environment configuration: ${details}`);
   }
   return result.data;
@@ -23,7 +23,7 @@ export function parseEnv<T extends z.ZodTypeAny>(
  */
 export function parseOrigins(value: string): string[] {
   return value
-    .split(",")
+    .split(',')
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0);
 }

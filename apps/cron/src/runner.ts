@@ -1,5 +1,5 @@
-import { cronRuns, getDb } from "@vibe-kit/db";
-import { eq } from "drizzle-orm";
+import { cronRuns, getDb } from '@vibe-kit/db';
+import { eq } from 'drizzle-orm';
 
 export interface CronJob {
   name: string;
@@ -16,7 +16,7 @@ export async function executeJob(job: CronJob) {
     .insert(cronRuns)
     .values({
       jobName: job.name,
-      status: "running",
+      status: 'running',
       startedAt,
     })
     .returning();
@@ -32,7 +32,7 @@ export async function executeJob(job: CronJob) {
     const [completed] = await db
       .update(cronRuns)
       .set({
-        status: "success",
+        status: 'success',
         details,
         finishedAt,
       })
@@ -51,7 +51,7 @@ export async function executeJob(job: CronJob) {
     await db
       .update(cronRuns)
       .set({
-        status: "failed",
+        status: 'failed',
         errorMessage,
         finishedAt,
       })
