@@ -1,9 +1,9 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { webAuthClient } from '../lib/auth-client';
+import { sessionQueryOptions } from '../hooks/auth';
 
 export const Route = createFileRoute('/')({
-  beforeLoad: async () => {
-    const { data } = await webAuthClient.getSession();
+  beforeLoad: async ({ context }) => {
+    const data = await context.queryClient.query(sessionQueryOptions);
     throw redirect({ to: data?.session ? '/notes' : '/login' });
   },
 });

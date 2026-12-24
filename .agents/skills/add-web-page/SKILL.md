@@ -59,22 +59,18 @@ Create `<app>/src/pages/<feature>/<Page>.hook.ts` exporting `use<Page>()`:
 
 Create a thin routing-only file in `<app>/src/routes/`:
 
-```tsx
-import { createFileRoute, redirect } from '@tanstack/react-router';
-import { webAuthClient } from '../lib/auth-client'; // or adminAuthClient in apps/admin
-import { <Page> } from '../pages/<feature>';
+- For **protected pages**, place the route inside `<app>/src/routes/_authenticated/<path>.tsx` so it automatically inherits the cached session guard (`sessionQueryOptions` via `context.queryClient.query`) from `_authenticated.tsx`:
 
-export const Route = createFileRoute('/<path>')({
-  // Include beforeLoad only when the route requires auth or redirects
-  beforeLoad: async () => {
-    const { data } = await webAuthClient.getSession();
-    if (!data?.session) {
-      throw redirect({ to: '/login' });
-    }
-  },
+```tsx
+import { createFileRoute } from '@tanstack/react-router';
+import { <Page> } from '../../pages/<feature>';
+
+export const Route = createFileRoute('/_authenticated/<path>')({
   component: <Page>,
 });
 ```
+
+- For **public pages**, place the route directly in `<app>/src/routes/<path>.tsx`. If a public route needs to check the session (e.g. redirect if already signed in), reuse `context.queryClient.query(sessionQueryOptions)` from `../hooks/auth`.
 
 - Never hand-edit `<app>/src/routeTree.gen.ts` — running `typecheck` regenerates it automatically via `tsr generate`.
 

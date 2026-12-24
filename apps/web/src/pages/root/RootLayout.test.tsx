@@ -20,39 +20,40 @@ vi.mock('@tanstack/react-router', () => ({
 
 vi.mock('../../lib/auth-client', () => ({
   webAuthClient: {
-    useSession: vi.fn(),
+    getSession: vi.fn(),
     signOut: vi.fn(),
   },
 }));
 
 describe('RootLayout', () => {
-  const useSessionMock = vi.mocked(webAuthClient.useSession);
+  const getSessionMock = vi.mocked(webAuthClient.getSession);
   const signOutMock = vi.mocked(webAuthClient.signOut);
 
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('renders sign in and sign up links when unauthenticated', () => {
-    useSessionMock.mockReturnValue({ data: null } as never);
+  it('renders sign in and sign up links when unauthenticated', async () => {
+    getSessionMock.mockResolvedValue({ data: null, error: null } as never);
 
     renderWithQueryClient(<RootLayout />);
 
-    expect(screen.getByRole('link', { name: /sign in/i })).toHaveAttribute('href', '/login');
+    expect(await screen.findByRole('link', { name: /sign in/i })).toHaveAttribute('href', '/login');
     expect(screen.getByRole('link', { name: /sign up/i })).toHaveAttribute('href', '/register');
     expect(screen.getByTestId('outlet')).toHaveTextContent('Page content');
   });
 
   it('renders user email and signs out when authenticated', async () => {
     const user = userEvent.setup();
-    useSessionMock.mockReturnValue({
+    getSessionMock.mockResolvedValue({
       data: { user: { id: 'u1', email: 'jane@example.com' } },
+      error: null,
     } as never);
     signOutMock.mockResolvedValue({ data: { success: true }, error: null } as never);
 
     renderWithQueryClient(<RootLayout />);
 
-    expect(screen.getByText('jane@example.com')).toBeInTheDocument();
+    expect(await screen.findByText('jane@example.com')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /sign out/i }));
 

@@ -12,38 +12,45 @@ vi.mock('@tanstack/react-router', () => ({
 
 vi.mock('../../lib/auth-client', () => ({
   adminAuthClient: {
-    useSession: vi.fn(),
+    getSession: vi.fn(),
     signOut: vi.fn(),
   },
 }));
 
 describe('useRootLayout', () => {
-  const useSessionMock = vi.mocked(adminAuthClient.useSession);
+  const getSessionMock = vi.mocked(adminAuthClient.getSession);
   const signOutMock = vi.mocked(adminAuthClient.signOut);
 
   beforeEach(() => {
     vi.clearAllMocks();
-    useSessionMock.mockReturnValue({
+    getSessionMock.mockResolvedValue({
       data: { user: { id: 'admin-1', email: 'admin@example.com' } },
+      error: null,
     } as never);
   });
 
-  it('exposes session data from useSession', () => {
+  it('exposes session data from useSession', async () => {
     const { result } = renderHook(() => useRootLayout(), {
       wrapper: createQueryWrapper(),
     });
 
-    expect(result.current.session).toEqual({
-      user: { id: 'admin-1', email: 'admin@example.com' },
+    await waitFor(() => {
+      expect(result.current.session).toEqual({
+        user: { id: 'admin-1', email: 'admin@example.com' },
+      });
     });
     expect(result.current.isSigningOut).toBe(false);
   });
 
-  it('signs out and navigates to /login on success', async () => {
+  it('signs out, clears cached session, and navigates to /login on success', async () => {
     signOutMock.mockResolvedValue({ data: { success: true }, error: null } as never);
 
     const { result } = renderHook(() => useRootLayout(), {
       wrapper: createQueryWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.session).not.toBeUndefined();
     });
 
     act(() => {
@@ -55,6 +62,7 @@ describe('useRootLayout', () => {
     });
 
     expect(signOutMock).toHaveBeenCalledTimes(1);
+    expect(result.current.session).toBeNull();
   });
 
   it('does not navigate when sign out fails', async () => {

@@ -20,39 +20,40 @@ vi.mock('@tanstack/react-router', () => ({
 
 vi.mock('../../lib/auth-client', () => ({
   adminAuthClient: {
-    useSession: vi.fn(),
+    getSession: vi.fn(),
     signOut: vi.fn(),
   },
 }));
 
 describe('RootLayout', () => {
-  const useSessionMock = vi.mocked(adminAuthClient.useSession);
+  const getSessionMock = vi.mocked(adminAuthClient.getSession);
   const signOutMock = vi.mocked(adminAuthClient.signOut);
 
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('renders admin header badge and hides sign out when unauthenticated', () => {
-    useSessionMock.mockReturnValue({ data: null } as never);
+  it('renders admin header badge and hides sign out when unauthenticated', async () => {
+    getSessionMock.mockResolvedValue({ data: null, error: null } as never);
 
     renderWithQueryClient(<RootLayout />);
 
-    expect(screen.getByText('Admin')).toBeInTheDocument();
+    expect(await screen.findByText('Admin')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /sign out/i })).not.toBeInTheDocument();
     expect(screen.getByTestId('outlet')).toHaveTextContent('Admin content');
   });
 
   it('renders admin email and signs out when authenticated', async () => {
     const user = userEvent.setup();
-    useSessionMock.mockReturnValue({
+    getSessionMock.mockResolvedValue({
       data: { user: { id: 'admin-1', email: 'admin@example.com' } },
+      error: null,
     } as never);
     signOutMock.mockResolvedValue({ data: { success: true }, error: null } as never);
 
     renderWithQueryClient(<RootLayout />);
 
-    expect(screen.getByText('admin@example.com')).toBeInTheDocument();
+    expect(await screen.findByText('admin@example.com')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /sign out/i }));
 

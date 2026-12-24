@@ -61,7 +61,9 @@ apps/web/
     │   ├── index.tsx             # Session redirect (/notes or /login)
     │   ├── login.tsx             # /login -> Login
     │   ├── register.tsx          # /register -> Register
-    │   └── notes.tsx             # /notes -> auth guard + Notes
+    │   ├── _authenticated.tsx    # Cached session guard layout (queryClient.query)
+    │   └── _authenticated/
+    │       └── notes.tsx         # /notes -> Notes
     ├── pages/                    # Feature pages (UI + presenter hook + co-located tests)
     │   ├── root/
     │   │   ├── index.ts
@@ -91,11 +93,15 @@ apps/web/
         ├── index.ts
         ├── auth/
         │   ├── index.ts
+        │   ├── queryKeys.ts
+        │   ├── sessionQueryOptions.ts
         │   ├── useEmailSignIn.ts
         │   ├── useEmailSignIn.test.ts
         │   ├── useEmailSignUp.ts
         │   ├── useSignOut.ts
-        │   └── useSession.ts
+        │   ├── useSignOut.test.ts
+        │   ├── useSession.ts
+        │   └── useSession.test.ts
         └── notes/
             ├── index.ts
             ├── notes.types.ts

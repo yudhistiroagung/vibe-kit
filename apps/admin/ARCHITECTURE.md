@@ -29,8 +29,10 @@ apps/admin/
     │   └── test-utils.tsx        # createTestQueryClient, createQueryWrapper, renderWithQueryClient
     ├── routes/                   # Routing-only files (guards, redirects, page mount)
     │   ├── __root.tsx            # RouterContext + RootLayout mount
-    │   ├── index.tsx             # / -> admin auth guard + Dashboard
-    │   └── login.tsx             # /login -> Login
+    │   ├── login.tsx             # /login -> Login
+    │   ├── _authenticated.tsx    # Cached admin session guard layout (queryClient.query)
+    │   └── _authenticated/
+    │       └── index.tsx         # / -> Dashboard
     ├── pages/                    # Feature pages (UI + presenter hook + co-located tests)
     │   ├── root/
     │   │   ├── index.ts
@@ -58,10 +60,14 @@ apps/admin/
         ├── index.ts
         ├── auth/
         │   ├── index.ts
+        │   ├── queryKeys.ts
+        │   ├── sessionQueryOptions.ts
         │   ├── useEmailSignIn.ts
         │   ├── useEmailSignIn.test.ts
         │   ├── useSession.ts
-        │   └── useSignOut.ts
+        │   ├── useSession.test.ts
+        │   ├── useSignOut.ts
+        │   └── useSignOut.test.ts
         ├── stats/
         │   ├── index.ts
         │   ├── queryKeys.ts

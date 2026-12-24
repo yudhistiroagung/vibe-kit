@@ -2,7 +2,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { authQueryKeys } from './hooks/auth';
 import './index.css';
+import { setUnauthorizedHandler } from './lib/api-client';
 import { routeTree } from './routeTree.gen';
 
 const queryClient = new QueryClient({
@@ -17,6 +19,17 @@ const queryClient = new QueryClient({
 const router = createRouter({
   routeTree,
   context: { queryClient },
+});
+
+setUnauthorizedHandler(() => {
+  queryClient.setQueryData(authQueryKeys.session, null);
+  queryClient.removeQueries({
+    predicate: (query) => query.queryKey[0] !== authQueryKeys.all[0],
+  });
+  const pathname = router.state.location.pathname;
+  if (pathname !== '/login' && pathname !== '/register') {
+    void router.navigate({ to: '/login' });
+  }
 });
 
 declare module '@tanstack/react-router' {

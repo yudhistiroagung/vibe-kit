@@ -21,6 +21,12 @@ export const adminAuth = betterAuth({
     disableSignUp: true,
     requireEmailVerification: false,
   },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
+    },
+  },
   trustedOrigins: env.corsOrigins,
   advanced: {
     cookiePrefix: 'admin',
