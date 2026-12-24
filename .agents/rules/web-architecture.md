@@ -1,16 +1,16 @@
 ---
-description: Non-negotiable architectural guardrails and code conventions for apps/web (routes -> pages -> hooks -> lib, render-only page UI + presenter hooks, single-use-case TanStack Query hooks, RHF ui-kit form primitives, and co-located Vitest/RTL tests).
+description: Non-negotiable architectural guardrails and code conventions for the React SPA apps (apps/web and apps/admin): routes -> pages -> hooks -> lib, render-only page UI + presenter hooks, single-use-case TanStack Query hooks, RHF ui-kit form primitives, and co-located Vitest/RTL tests.
 ---
 
-# `apps/web` Architecture Rules
+# `apps/web` & `apps/admin` Architecture Rules
 
-When creating or modifying anything inside `apps/web`, enforce these invariants (see `apps/web/ARCHITECTURE.md` for full context):
+When creating or modifying anything inside `apps/web` or `apps/admin`, enforce these invariants (see `apps/web/ARCHITECTURE.md` for canonical conventions and `apps/admin/ARCHITECTURE.md` for admin-specific layout/auth details):
 
 1. **Strict unidirectional layer boundaries (`routes → pages → hooks → lib`)**
-   - `src/routes/**/*.tsx` may import only from `@tanstack/react-router`, `../pages/<feature>`, and `../lib/auth-client` (for `beforeLoad` session guards). Never put page UI, form state, or TanStack Query calls inside `src/routes/`.
-   - `src/pages/<feature>/<Page>.tsx` is **render-only**: call only `use<Page>()` and render JSX. Never import `apiClient`, `webAuthClient`, `useQuery`, `useMutation`, `useForm`, `useNavigate`, or `useState` directly in `<Page>.tsx`.
-   - `src/pages/<feature>/<Page>.hook.ts` is the **presenter hook**: owns form state, local UI state, navigation, and UI side effects, and calls server hooks from `src/hooks/<domain>/`. Never import `apiClient` or `webAuthClient` directly in presenter hooks.
-   - `src/hooks/<domain>/use*.ts` may import only from `@tanstack/react-query`, `@vibe-kit/shared`, `../../lib/*`, and sibling domain files — never import from `pages/`, `routes/`, or `@tanstack/react-router`.
+   - `src/routes/**/*.tsx` may import only from `@tanstack/react-router`, `../pages/<feature>`, and `../lib/auth-client` (for `beforeLoad` session guards using `webAuthClient` in `apps/web` or `adminAuthClient` in `apps/admin`). Never put page UI, form state, or TanStack Query calls inside `src/routes/`.
+   - `src/pages/<feature>/<Page>.tsx` is **render-only**: call only `use<Page>()` and render JSX. Never import `apiClient`, `webAuthClient`, `adminAuthClient`, `useQuery`, `useMutation`, `useForm`, `useNavigate`, or `useState` directly in `<Page>.tsx`.
+   - `src/pages/<feature>/<Page>.hook.ts` is the **presenter hook**: owns form state, local UI state, navigation, and UI side effects, and calls server hooks from `src/hooks/<domain>/`. Never import `apiClient`, `webAuthClient`, or `adminAuthClient` directly in presenter hooks.
+   - `src/hooks/<domain>/use*.ts` may import only from `@tanstack/react-query`, `@vibe-kit/shared`, `hono/client` (types), `../../lib/*`, and sibling domain files — never import from `pages/`, `routes/`, or `@tanstack/react-router`.
 
 2. **TanStack Router & codegen discipline**
    - Keep `src/routes/` files thin and routing-only (`createFileRoute`, `beforeLoad`, `redirect`, `component`).
@@ -36,4 +36,4 @@ When creating or modifying anything inside `apps/web`, enforce these invariants 
 6. **Co-located unit tests & verification**
    - Place unit tests at the **same directory level** as implementation files (`<File>.test.ts` / `<File>.test.tsx`) using Vitest + React Testing Library and helpers from `src/test/test-utils.tsx`.
    - Test presenter hooks through public RHF APIs (`useController`), never private internals like `_formValues`.
-   - Before finishing any change in `apps/web`, verify `test`, `typecheck`, `build`, and `biome check apps/web` (plus `tsc --noEmit` in `packages/ui-kit` if UI primitives changed).
+   - Before finishing any change in `apps/web` or `apps/admin`, verify `test`, `typecheck`, `build`, and `biome check apps/<app>` (plus `tsc --noEmit` in `packages/ui-kit` if UI primitives changed).

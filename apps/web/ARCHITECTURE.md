@@ -151,7 +151,7 @@ Every page lives in a lowercase kebab-case folder under `src/pages/` with Pascal
 - `apps/web/vite.config.ts` excludes `*.test.*` / `*.spec.*` from TanStack Router file discovery via `routeFileIgnorePattern`.
 
 ### 6. Formatting & Linting
-- Biome enforces formatting (2-space indent, double quotes, semicolons, 100-char line width, organized imports) and recommended lint rules across `apps/web`.
+- Biome enforces formatting (2-space indent, single quotes, semicolons, 100-char line width, organized imports) and recommended lint rules across `apps/web`.
 
 ## Commands
 
