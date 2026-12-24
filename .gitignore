@@ -1,37 +1,52 @@
 # Dependencies
-# Dependencies
 node_modules
 
-# Build outputs
+# Environment variables (ignore all .env variants except examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Secrets, keys, certificates & local DB dumps
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Build outputs & caches
 dist
+build
+out
 .astro
 .turbo
+.tanstack
+.vite
+.cache
+*.tsbuildinfo
 
-# Environment variables
-.env
-.env.local
-.env.*.local
+# Test & coverage outputs
+coverage
 
 # Generated files
 **/routeTree.gen.ts
 
-# Logs & OS files
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
 .DS_Store
-
-# Build outputs
-dist
-.astro
-.turbo
-
-# Environment variables
-.env
-.env.local
-.env.*.local
-
-# Generated files
-**/routeTree.gen.ts
-
-# Logs & OS files
-*.log
-.DS_Store
+._*
+Thumbs.db
+.idea
+.vscode
+*.swp
+*.swo
+*~
