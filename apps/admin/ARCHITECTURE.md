@@ -49,7 +49,11 @@ apps/admin/
     │       ├── Dashboard.tsx
     │       ├── Dashboard.test.tsx
     │       ├── Dashboard.hook.ts
-    │       └── Dashboard.hook.test.ts
+    │       ├── Dashboard.hook.test.ts
+    │       ├── StatsOverview.tsx
+    │       ├── RegisteredUsersTable.tsx
+    │       ├── CronRunsTable.tsx
+    │       └── statusBadgeVariant.ts
     └── hooks/                    # Reusable single-use-case TanStack Query hooks
         ├── index.ts
         ├── auth/
